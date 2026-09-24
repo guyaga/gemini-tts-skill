@@ -6,18 +6,33 @@ Everything runs on your machine. Audio goes only to Google's API with your own k
 
 ![studio](docs/studio.png)
 
-## Install in 2 minutes
+## Install in 2 minutes (global, works in every project)
 
-**Option A: let Claude do it.** Paste this into Claude Code:
+The skill installs into your **home** skills folder, `~/.claude/skills/gemini-tts`, so it is available in every Claude Code project, not just one.
 
-> Install the skill from https://github.com/guyaga/gemini-tts-skill into ~/.claude/skills/gemini-tts, then run its doctor command and help me set GEMINI_API_KEY if it is missing.
+**Option A: one line.** Installs the skill, `requests`, ffmpeg if missing, asks for your key once, and runs the self-check.
 
-**Option B: by hand.**
+```powershell
+# Windows (PowerShell)
+irm https://raw.githubusercontent.com/guyaga/gemini-tts-skill/main/install.ps1 | iex
+```
+```bash
+# macOS / Linux
+curl -fsSL https://raw.githubusercontent.com/guyaga/gemini-tts-skill/main/install.sh | bash
+```
+
+**Option B: let Claude do it.** Paste this into Claude Code:
+
+> Install the gemini-tts skill globally: clone https://github.com/guyaga/gemini-tts-skill into ~/.claude/skills/gemini-tts (my home folder, not this project), pip install requests, make sure ffmpeg is on PATH, then run its doctor command and help me set GEMINI_API_KEY if it is missing.
+
+**Option C: by hand.**
 
 ```bash
 git clone https://github.com/guyaga/gemini-tts-skill ~/.claude/skills/gemini-tts
 pip install requests
 ```
+
+Updating later: `git -C ~/.claude/skills/gemini-tts pull` (or rerun the one-liner). Your voices and recordings are untouched by updates.
 
 You also need **ffmpeg** on your PATH (`winget install Gyan.FFmpeg` on Windows, `brew install ffmpeg` on macOS, `sudo apt install ffmpeg` on Linux) and a free **Gemini API key** from https://aistudio.google.com/apikey:
 

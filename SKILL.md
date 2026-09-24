@@ -14,6 +14,8 @@ SKILL=~/.claude/skills/gemini-tts
 python $SKILL/scripts/gemini_tts.py <subcommand> ...
 ```
 
+**Install location:** always global, `~/.claude/skills/gemini-tts` (the user's home, never a project's `.claude/skills`). If asked to install or update this skill for someone, use `install.ps1` / `install.sh` from the repo or `git clone https://github.com/guyaga/gemini-tts-skill ~/.claude/skills/gemini-tts`, then run `doctor`.
+
 **Env:** `GEMINI_API_KEY` (https://aistudio.google.com/apikey). Optional `ELEVEN_API_KEY` for `import-elevenlabs`.
 **First run / troubleshooting:** `python $SKILL/scripts/gemini_tts.py doctor` checks Python, ffmpeg, the key, and does a tiny test render. Run it when anything fails.
 
