@@ -43,6 +43,8 @@ Output is 24 kHz mono 16-bit WAV natively. Pass `-o file.mp3` (or .ogg/.flac) an
 - Long text: `speak` auto-chunks at ~6000 chars on paragraph/sentence boundaries and concatenates losslessly (`--chunk-chars`).
 - Language is auto-detected from the text; any voice speaks any of the 130 languages.
 
+**"My voice":** when the user asks for their own voice, run `registry` first and use the alias of the `replicated` entry (if there are several, ask which). If none exists, offer to open `record` to clone it. Their cloned voice speaks any language, so Hebrew text in = Hebrew narration in their voice.
+
 ## Speak (single speaker)
 
 ```bash
