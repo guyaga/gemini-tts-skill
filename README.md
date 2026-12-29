@@ -4,6 +4,18 @@ Studio-grade text to speech with Google's **Gemini 3.8 Flash TTS**: natural narr
 
 Everything runs on your machine. Audio goes only to Google's API with your own key.
 
+**No extra account.** It uses the same `GEMINI_API_KEY` as the Gemini image skill (Nano Banana). No ElevenLabs subscription needed: this is the free route to good narration and dialogue, also for the video skills.
+
+## What it costs
+
+| | |
+|---|---|
+| **Free tier** | A free Gemini API key from Google AI Studio includes TTS with daily limits. Fine for trying it and for short narration. |
+| **Paid tier** | Pay per use if you turn on billing in Google AI Studio. Google doubles the paid TTS price on **1 January 2027**: about **$0.0045 per 10 seconds** of audio after that (a 1-minute narration ≈ $0.03). |
+| **Voice design and cloning** | Same key. Stored voices are kept for a year, up to 200 per project. |
+
+Prices are Google's and can change; check https://ai.google.dev/pricing before large jobs.
+
 ![studio](docs/studio.png)
 
 ## Install in 2 minutes (global, works in every project)
@@ -21,7 +33,7 @@ irm https://raw.githubusercontent.com/guyaga/gemini-tts-skill/main/install.ps1 |
 curl -fsSL https://raw.githubusercontent.com/guyaga/gemini-tts-skill/main/install.sh | bash
 ```
 
-**Option B: let Claude do it.** Paste this into Claude Code:
+**Option B: let Claude do it.** Paste this into Claude Code (if you already use the Gemini image skill, your key is already set):
 
 > Install the gemini-tts skill globally: clone https://github.com/guyaga/gemini-tts-skill into ~/.claude/skills/gemini-tts (my home folder, not this project), pip install requests, make sure ffmpeg is on PATH, then run its doctor command and help me set GEMINI_API_KEY if it is missing.
 

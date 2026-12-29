@@ -1,6 +1,6 @@
 ---
 name: gemini-tts
-description: Studio-grade text-to-speech with Google's Gemini 3.8 Flash TTS (gemini-3.8-flash-tts) — single-speaker narration, multi-speaker dialogue with per-line emotion, inline vocal events (<laugh>, <sigh>, <short pause>), 130 languages incl. Hebrew, Voice design (a new voice from a text description) and Voice replication (clone the user's own voice), plus a local web studio (EN/HE) for recording, cloning, dialogue and playback. Use when the user wants TTS / voiceover / narration with Gemini or Google, wants to design or clone a voice, says "gemini tts", "google tts", "clone my voice", "voice design", "voice studio", or "/gemini-tts". For ElevenLabs use ai-voice-audio instead.
+description: Studio-grade text-to-speech with Google's Gemini 3.8 Flash TTS (gemini-3.8-flash-tts) — single-speaker narration, multi-speaker dialogue with per-line emotion, inline vocal events (<laugh>, <sigh>, <short pause>), 130 languages incl. Hebrew, Voice design (a new voice from a text description) and Voice replication (clone the user's own voice), plus a local web studio (EN/HE) for recording, cloning, dialogue and playback. Use when the user wants TTS / voiceover / narration with Gemini or Google, wants to design or clone a voice, says "gemini tts", "google tts", "clone my voice", "voice design", "voice studio", or "/gemini-tts". This is the route with no extra account: the same GEMINI_API_KEY as the Gemini image skill, free tier included, no ElevenLabs subscription. Also the free narration route for the video skills when the user has no ElevenLabs key. For ElevenLabs use ai-voice-audio instead.
 allowed-tools: Bash, Read, Write, Glob
 ---
 
@@ -16,7 +16,9 @@ python $SKILL/scripts/gemini_tts.py <subcommand> ...
 
 **Install location:** always global, `~/.claude/skills/gemini-tts` (the user's home, never a project's `.claude/skills`). If asked to install or update this skill for someone, use `install.ps1` / `install.sh` from the repo or `git clone https://github.com/guyaga/gemini-tts-skill ~/.claude/skills/gemini-tts`, then run `doctor`.
 
-**Env:** `GEMINI_API_KEY` (https://aistudio.google.com/apikey). Optional `ELEVEN_API_KEY` for `import-elevenlabs`.
+**Env:** `GEMINI_API_KEY` (https://aistudio.google.com/apikey), the same key the Gemini image skill (Nano Banana) uses, so most users already have it. `GOOGLE_API_KEY` also works. Optional `ELEVENLABS_API_KEY` (or the old `ELEVEN_API_KEY`) only for `import-elevenlabs`.
+**No extra account:** no ElevenLabs subscription needed. When a user has no ElevenLabs key, offer this skill as the free route.
+**Cost:** free tier with daily limits on a free AI Studio key. Paid tier: Google doubles the TTS price on 1.1.2027, about $0.0045 per 10 s of audio after that (1 minute ≈ $0.03). Tell the user before long batch jobs on a paid key.
 **First run / troubleshooting:** `python $SKILL/scripts/gemini_tts.py doctor` checks Python, ffmpeg, the key, and does a tiny test render. Run it when anything fails.
 
 ## Two ways to use it
@@ -67,7 +69,7 @@ Dana: Listen. <laugh> It does laughs, pauses, everything.
 python $SKILL/scripts/gemini_tts.py dialogue script.txt --speakers "Dana=Leda,Guy=Orus" -o dialogue.wav
 ```
 Every speaker gets a voice (defaults if unmapped). Custom/cloned voices work here too.
-**One speaker on every line = single narrator with a different `[style]` per line.** The tool switches to single-voice mode automatically (the conversational config rejects one speaker). This is the way to do emotional narration. Ready-made emotional-range scripts: `examples/emotions_en.txt`, `examples/emotions_he.txt`.
+**One speaker on every line = single narrator with a different `[style]` per line.** The tool switches to single-voice mode automatically (the multi-speaker config rejects one speaker). This is the way to do emotional narration. Ready-made emotional-range scripts: `examples/emotions_en.txt`, `examples/emotions_he.txt`.
 
 ## Voices
 
@@ -117,5 +119,5 @@ python $SKILL/scripts/gemini_tts.py import-elevenlabs --list       # reuse origi
 - Interactions API returns audio at `steps[0].content[0].data` (base64 WAV), not `output_audio`; handled.
 - Request keys are snake_case (`source_audio`, `mime_type`); camelCase is rejected.
 - `voices --search` is free text but does not find custom voices by name; filter `--type prompted replicated`.
-- The multi-speaker (`conversational`) config needs ≥2 speakers; one speaker = "Invalid input received". `dialogue` handles it.
+- The multi-speaker config (a list of `{speaker, voice}`; the old `{"mode": "conversational"}` shape is now rejected) needs ≥2 speakers; one speaker = "Invalid input received". `dialogue` handles it.
 - Prebuilt names are case-insensitive in the list (`kore`) but use the capitalized form in requests.

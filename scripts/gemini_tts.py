@@ -263,7 +263,7 @@ def extract_audio(res):
 
 # ---------------------------------------------------------------- TTS core
 def synthesize(turns, speech_config, model, mime="audio/wav", sample_rate=24000):
-    """turns: list of {text, style?, speaker?}. speech_config: list (single) or dict (multi). Returns b64 wav."""
+    """turns: list of {text, style?, speaker?}. speech_config: list of {voice} (single) or {speaker, voice} (multi). Returns b64 wav."""
     content = []
     for t in turns:
         ann = {"type": "speech_metadata"}
@@ -366,8 +366,8 @@ def cmd_dialogue(a):
         speech_config = [{"voice": mapping[speakers_in_script[0]]}]
         turns = [{"text": t["text"], "style": t.get("style")} for t in turns]
     else:
-        speech_config = {"mode": "conversational",
-                         "speakers": [{"speaker": s, "voice": mapping[s]} for s in speakers_in_script]}
+        # one entry per speaker; the API no longer accepts the old {"mode": "conversational", "speakers": [...]} shape
+        speech_config = [{"speaker": s, "voice": mapping[s]} for s in speakers_in_script]
     path = write_audio(synthesize(turns, speech_config, model), a.out)
     dur = audio_duration(path)
     print(json.dumps({"ok": True, "file": str(path.resolve()), "speakers": {k: short_voice(v) for k, v in mapping.items()}, "turns": len(turns),
@@ -688,7 +688,7 @@ class StudioHandler(BaseHTTPRequestHandler):
                     cfg = [{"voice": cast[names[0]]}]
                     turns = [{"text": t["text"], "style": t.get("style")} for t in turns]
                 else:
-                    cfg = {"mode": "conversational", "speakers": [{"speaker": nm, "voice": cast[nm]} for nm in names]}
+                    cfg = [{"speaker": nm, "voice": cast[nm]} for nm in names]
                 out = out_path("dialogue", data.get("format", "wav"))
                 path = write_audio(synthesize(turns, cfg, model), out)
                 self._json({"ok": True, "file": str(path), "duration": audio_duration(path) or 0}); return
