@@ -34,7 +34,7 @@ if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) {
 # API key
 if (-not $env:GEMINI_API_KEY) {
   Write-Host ""
-  Write-Host "You need a Gemini API key (free): https://aistudio.google.com/apikey" -ForegroundColor Yellow
+  Write-Host "You need a Gemini API key (paid per use, cheap): https://aistudio.google.com/apikey" -ForegroundColor Yellow
   $key = Read-Host "Paste your GEMINI_API_KEY (or press Enter to skip)"
   if ($key) {
     [Environment]::SetEnvironmentVariable("GEMINI_API_KEY", $key, "User")

@@ -31,7 +31,7 @@ fi
 
 if [ -z "${GEMINI_API_KEY:-}" ]; then
   echo
-  echo "You need a Gemini API key (free): https://aistudio.google.com/apikey"
+  echo "You need a Gemini API key (paid per use, cheap): https://aistudio.google.com/apikey"
   read -r -p "Paste your GEMINI_API_KEY (or press Enter to skip): " key </dev/tty || key=""
   if [ -n "$key" ]; then
     RC="$HOME/.zshrc"; [ -n "${BASH_VERSION:-}" ] && [ "$(basename "${SHELL:-}")" = "bash" ] && RC="$HOME/.bashrc"

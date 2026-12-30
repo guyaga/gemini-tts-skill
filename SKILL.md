@@ -1,6 +1,6 @@
 ---
 name: gemini-tts
-description: Studio-grade text-to-speech with Google's Gemini 3.8 Flash TTS (gemini-3.8-flash-tts) — single-speaker narration, multi-speaker dialogue with per-line emotion, inline vocal events (<laugh>, <sigh>, <short pause>), 130 languages incl. Hebrew, Voice design (a new voice from a text description) and Voice replication (clone the user's own voice), plus a local web studio (EN/HE) for recording, cloning, dialogue and playback. Use when the user wants TTS / voiceover / narration with Gemini or Google, wants to design or clone a voice, says "gemini tts", "google tts", "clone my voice", "voice design", "voice studio", or "/gemini-tts". This is the route with no extra account: the same GEMINI_API_KEY as the Gemini image skill, free tier included, no ElevenLabs subscription. Also the free narration route for the video skills when the user has no ElevenLabs key. For ElevenLabs use ai-voice-audio instead.
+description: Studio-grade text-to-speech with Google's Gemini 3.8 Flash TTS (gemini-3.8-flash-tts) — single-speaker narration, multi-speaker dialogue with per-line emotion, inline vocal events (<laugh>, <sigh>, <short pause>), 130 languages incl. Hebrew, Voice design (a new voice from a text description) and Voice replication (clone the user's own voice), plus a local web studio (EN/HE) for recording, cloning, dialogue and playback. Use when the user wants TTS / voiceover / narration with Gemini or Google, wants to design or clone a voice, says "gemini tts", "google tts", "clone my voice", "voice design", "voice studio", or "/gemini-tts". This is the route with no extra account: the same GEMINI_API_KEY as the Gemini image skill, no ElevenLabs subscription, paid per use on the Gemini API (cheap). Also the cheap alternative to ElevenLabs for narration in the video skills when the user has no ElevenLabs key. For ElevenLabs use ai-voice-audio instead.
 allowed-tools: Bash, Read, Write, Glob
 ---
 
@@ -17,8 +17,8 @@ python $SKILL/scripts/gemini_tts.py <subcommand> ...
 **Install location:** always global, `~/.claude/skills/gemini-tts` (the user's home, never a project's `.claude/skills`). If asked to install or update this skill for someone, use `install.ps1` / `install.sh` from the repo or `git clone https://github.com/guyaga/gemini-tts-skill ~/.claude/skills/gemini-tts`, then run `doctor`.
 
 **Env:** `GEMINI_API_KEY` (https://aistudio.google.com/apikey), the same key the Gemini image skill (Nano Banana) uses, so most users already have it. `GOOGLE_API_KEY` also works. Optional `ELEVENLABS_API_KEY` (or the old `ELEVEN_API_KEY`) only for `import-elevenlabs`.
-**No extra account:** no ElevenLabs subscription needed. When a user has no ElevenLabs key, offer this skill as the free route.
-**Cost:** free tier with daily limits on a free AI Studio key. Paid tier: Google doubles the TTS price on 1.1.2027, about $0.0045 per 10 s of audio after that (1 minute ≈ $0.03). Tell the user before long batch jobs on a paid key.
+**No extra account:** no ElevenLabs subscription needed. When a user has no ElevenLabs key, offer this skill as the cheap pay-per-use alternative to ElevenLabs.
+**Cost:** paid per use on the Gemini API, and cheap. Do not call it free. Google doubles the TTS price on 1.1.2027, about $0.0045 per 10 s of audio after that (1 minute ≈ $0.03). Tell the user before long batch jobs on a paid key.
 **First run / troubleshooting:** `python $SKILL/scripts/gemini_tts.py doctor` checks Python, ffmpeg, the key, and does a tiny test render. Run it when anything fails.
 
 ## Two ways to use it

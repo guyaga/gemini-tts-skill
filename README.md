@@ -4,15 +4,15 @@ Studio-grade text to speech with Google's **Gemini 3.8 Flash TTS**: natural narr
 
 Everything runs on your machine. Audio goes only to Google's API with your own key.
 
-**No extra account.** It uses the same `GEMINI_API_KEY` as the Gemini image skill (Nano Banana). No ElevenLabs subscription needed: this is the free route to good narration and dialogue, also for the video skills.
+**No extra account.** It uses the same `GEMINI_API_KEY` as the Gemini image skill (Nano Banana). No ElevenLabs subscription needed: it is a cheap, pay-per-use alternative to ElevenLabs for narration and dialogue, also for the video skills. You pay Google per use on the Gemini API.
 
 ## At a glance
 
 - **What it makes:** speech audio files (MP3 or WAV): single-voice narration, multi-speaker dialogue with emotion per line, designed voices and a clone of your own voice, in 130 languages including Hebrew.
 - **Good for:** narration for videos and lessons without an ElevenLabs plan; a two-person dialogue or podcast-style scene; designing a character voice from a text description; trying lines in a local web studio before using them.
 - **Models and tools:** Gemini 3.8 Flash TTS (`gemini-3.8-flash-tts`, default) and Flash Lite TTS (`--lite`) through the Gemini API, ffmpeg, a local web studio (`studio` command).
-- **What you need:** Python 3.9+ with `pip install requests`, ffmpeg on PATH, and a free `GEMINI_API_KEY` from https://aistudio.google.com/apikey (the same key as the Nano Banana image skill). No CLI to install. The one-line installers (`install.ps1` / `install.sh`) set it all up; `doctor` checks it.
-- **Cost:** free on the free tier (daily limits). Paid tier from 1 January 2027: about $0.0045 per 10 seconds of audio (about $0.03 a minute).
+- **What you need:** Python 3.9+ with `pip install requests`, ffmpeg on PATH, and a `GEMINI_API_KEY` from https://aistudio.google.com/apikey with billing turned on (the same key as the Nano Banana image skill). No CLI to install. The one-line installers (`install.ps1` / `install.sh`) set it all up; `doctor` checks it.
+- **Cost:** paid per use on the Gemini API, and cheap: from 1 January 2027 about $0.0045 per 10 seconds of audio (about $0.03 a minute).
 - **Time:** seconds for a short line; a minute or so for a longer narration.
 - **Works with:** nano-banano-pro (same key), ai-voice-audio (the ElevenLabs route), explainer-video and the video skills that need a voice track.
 - **Install:** Members: copy the install prompt from the skill's page at guyaga.club. Or by hand: `git clone https://github.com/guyaga/gemini-tts-skill ~/.claude/skills/gemini-tts`
@@ -21,8 +21,7 @@ Everything runs on your machine. Audio goes only to Google's API with your own k
 
 | | |
 |---|---|
-| **Free tier** | A free Gemini API key from Google AI Studio includes TTS with daily limits. Fine for trying it and for short narration. |
-| **Paid tier** | Pay per use if you turn on billing in Google AI Studio. Google doubles the paid TTS price on **1 January 2027**: about **$0.0045 per 10 seconds** of audio after that (a 1-minute narration ≈ $0.03). |
+| **Pay per use** | Turn on billing for your Gemini API key in Google AI Studio; you pay only for the audio you make. Google doubles the paid TTS price on **1 January 2027**: about **$0.0045 per 10 seconds** of audio after that (a 1-minute narration ≈ $0.03). |
 | **Voice design and cloning** | Same key. Stored voices are kept for a year, up to 200 per project. |
 
 Prices are Google's and can change; check https://ai.google.dev/pricing before large jobs.
@@ -57,7 +56,7 @@ pip install requests
 
 Updating later: `git -C ~/.claude/skills/gemini-tts pull` (or rerun the one-liner). Your voices and recordings are untouched by updates.
 
-You also need **ffmpeg** on your PATH (`winget install Gyan.FFmpeg` on Windows, `brew install ffmpeg` on macOS, `sudo apt install ffmpeg` on Linux) and a free **Gemini API key** from https://aistudio.google.com/apikey:
+You also need **ffmpeg** on your PATH (`winget install Gyan.FFmpeg` on Windows, `brew install ffmpeg` on macOS, `sudo apt install ffmpeg` on Linux) and a **Gemini API key** (billing on, paid per use) from https://aistudio.google.com/apikey:
 
 ```powershell
 # Windows (persistent)
