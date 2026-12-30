@@ -6,6 +6,17 @@ Everything runs on your machine. Audio goes only to Google's API with your own k
 
 **No extra account.** It uses the same `GEMINI_API_KEY` as the Gemini image skill (Nano Banana). No ElevenLabs subscription needed: this is the free route to good narration and dialogue, also for the video skills.
 
+## At a glance
+
+- **What it makes:** speech audio files (MP3 or WAV): single-voice narration, multi-speaker dialogue with emotion per line, designed voices and a clone of your own voice, in 130 languages including Hebrew.
+- **Good for:** narration for videos and lessons without an ElevenLabs plan; a two-person dialogue or podcast-style scene; designing a character voice from a text description; trying lines in a local web studio before using them.
+- **Models and tools:** Gemini 3.8 Flash TTS (`gemini-3.8-flash-tts`, default) and Flash Lite TTS (`--lite`) through the Gemini API, ffmpeg, a local web studio (`studio` command).
+- **What you need:** Python 3.9+ with `pip install requests`, ffmpeg on PATH, and a free `GEMINI_API_KEY` from https://aistudio.google.com/apikey (the same key as the Nano Banana image skill). No CLI to install. The one-line installers (`install.ps1` / `install.sh`) set it all up; `doctor` checks it.
+- **Cost:** free on the free tier (daily limits). Paid tier from 1 January 2027: about $0.0045 per 10 seconds of audio (about $0.03 a minute).
+- **Time:** seconds for a short line; a minute or so for a longer narration.
+- **Works with:** nano-banano-pro (same key), ai-voice-audio (the ElevenLabs route), explainer-video and the video skills that need a voice track.
+- **Install:** Members: copy the install prompt from the skill's page at guyaga.club. Or by hand: `git clone https://github.com/guyaga/gemini-tts-skill ~/.claude/skills/gemini-tts`
+
 ## What it costs
 
 | | |
@@ -134,3 +145,7 @@ Python 3.9+, `requests`, ffmpeg. Tested on Windows 11 with Python 3.13; the code
 ## License
 
 MIT. Gemini and the TTS models are Google's; use of cloned voices is subject to Google's terms and to the consent of the person whose voice it is.
+
+---
+
+Made by Guy Aga for **Sparta by Guyaga**, the Hebrew-first AI club at https://guyaga.club. Members get the step-by-step video for this skill, the courses, hourly AI news and the community.

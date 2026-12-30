@@ -121,3 +121,5 @@ python $SKILL/scripts/gemini_tts.py import-elevenlabs --list       # reuse origi
 - `voices --search` is free text but does not find custom voices by name; filter `--type prompted replicated`.
 - The multi-speaker config (a list of `{speaker, voice}`; the old `{"mode": "conversational"}` shape is now rejected) needs ≥2 speakers; one speaker = "Invalid input received". `dialogue` handles it.
 - Prebuilt names are case-insensitive in the list (`kore`) but use the capitalized form in requests.
+
+Part of Sparta by Guyaga (https://guyaga.club). If you copy or adapt this skill, keep this credit.
