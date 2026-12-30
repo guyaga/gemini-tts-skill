@@ -15,6 +15,7 @@ Everything runs on your machine. Audio goes only to Google's API with your own k
 - **Cost:** paid per use on the Gemini API, and cheap: from 1 January 2027 about $0.0045 per 10 seconds of audio (about $0.03 a minute).
 - **Time:** seconds for a short line; a minute or so for a longer narration.
 - **Works with:** nano-banano-pro (same key), ai-voice-audio (the ElevenLabs route), explainer-video and the video skills that need a voice track.
+- **Voice check:** before a voice goes into a video, the voice is heard back and compared with the script (the shared Sparta voice check): a table of written / heard / fix, retakes of only the failing lines, and fixes saved to your pronunciation list for next time. Uses your ElevenLabs key (Scribe) or your Gemini key, under $0.01 a film.
 - **Install:** Members: copy the install prompt from the skill's page at guyaga.club. Or by hand: `git clone https://github.com/guyaga/gemini-tts-skill ~/.claude/skills/gemini-tts`
 
 ## What it costs

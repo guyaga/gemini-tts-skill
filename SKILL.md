@@ -110,6 +110,19 @@ python $SKILL/scripts/gemini_tts.py import-elevenlabs --list       # reuse origi
 ```
 `--stateless` = 7-day `voicekey_...`, nothing stored at Google. Otherwise a stored `voice_...` (1 year, counts toward 200).
 
+## Voice check (before the voice goes into a video)
+
+Narration that will go into a video, avatar or lip-sync is checked first. It is the same check in every Sparta skill that speaks (`scripts/voicecheck/`, details in `VOICE-CHECK.md` there; it runs the `ai-voice-audio` copy when that one is newer). It listens back (ElevenLabs Scribe v3, or Gemini with only `GEMINI_API_KEY`), shows a table `line | wrote | heard | problem | fix`, retakes only the failing lines (2 rounds at most), and saves the spelling that fixed a word to `~/.voice-check/pronunciation.json`, so it comes out right next time. Rows marked (listen) pass but need one listen (two readings, stress). Add a spelling by hand with `vc.mjs say "word=spelling"`; keep a flagged take the user listened to with `vc.mjs accept --audio <file>`. Not Hebrew: `--lang en` still catches wrong, missing and extra words. Cost: under $0.01 for a 45 s film.
+
+```bash
+VC="node ~/.claude/skills/gemini-tts/scripts/voicecheck/vc.mjs"; G="python -X utf8 ~/.claude/skills/gemini-tts/scripts/gemini_tts.py"
+$VC apply --file lines/s1.txt -o s1.say.txt                 # your saved spellings applied: voice this text
+$G speak --file s1.say.txt --voice Kore -o lines/s1_raw.wav
+$VC polish --file lines/s1_raw.wav -o lines/s1.wav          # the default free polish (EQ, de-ess, -16 LUFS)
+$VC check --script lines/ --audio lines/ --regen --regen-cmd "$G speak --file {text} --voice Kore -o {out}"
+```
+Keep each line's text in `lines/<id>.txt` next to its audio. Exit 0 = pass, 2 = still failing: show the table and ask.
+
 ## Files
 - `scripts/gemini_tts.py` CLI + local server, `scripts/studio.html` the web studio
 - `voices.json` local alias registry, `samples/` design previews, `recordings/` clips, `outputs/` generated audio (all git-ignored, personal)
